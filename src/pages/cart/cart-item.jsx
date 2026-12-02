@@ -1,28 +1,38 @@
 import React, { useContext } from "react";
 import { ShopContext } from "../../context/shop-context";
 
-export const CartItem = (props) => {
-  const { id, productName, price, productImage } = props.data;
+export const CartItem = ({ data }) => {
+  const { id, productName, price, productImage } = data;
   const { cartItems, addToCart, removeFromCart, updateCartItemCount } =
     useContext(ShopContext);
 
+  const count = cartItems[id] || 0;
+
   return (
-    <div className="cartItem">
-      <img src={productImage} />
-      <div className="description">
-        <p>
-          <b>{productName}</b>
-        </p>
-        <p> Price: ${price}</p>
-        <div className="countHandler">
-          <button onClick={() => removeFromCart(id)}> - </button>
+    <div className="cart-row-card">
+      <img src={productImage} alt={productName} className="cart-row-img" />
+
+      <div className="cart-row-details">
+        <p className="cart-row-name">{productName}</p>
+        <p className="cart-row-price">Price: ${price}</p>
+
+        <div className="cart-qty-box">
+          <button type="button" onClick={() => removeFromCart(id)}>
+            -
+          </button>
           <input
-            value={cartItems[id]}
+            type="number"
+            min="0"
+            value={count}
             onChange={(e) => updateCartItemCount(Number(e.target.value), id)}
           />
-          <button onClick={() => addToCart(id)}> + </button>
+          <button type="button" onClick={() => addToCart(id)}>
+            +
+          </button>
         </div>
       </div>
+
+      <div className="cart-row-subtotal">${(price * count).toFixed(2)}</div>
     </div>
   );
 };
